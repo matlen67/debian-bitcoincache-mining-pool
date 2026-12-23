@@ -21,12 +21,14 @@ assert a.version==4 and not (a.is_unspecified or a.is_multicast or a.is_loopback
 PY
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/dashboard"
+THEME="$SRC/static/benchmark-theme.css"
 DEST=/opt/bch-solo-pool/webinterface/bch-solo-dashboard
 VENV=/opt/bch-solo-pool/webinterface/venv
 SERVICE=/etc/systemd/system/bch-dashboard.service
 for f in app.py ckpool_api.py block_history.py templates/index.html static/script.js static/style.css; do
   [[ -s "$SRC/$f" ]] || die "Original-Dashboarddatei fehlt: $SRC/$f"
 done
+[[ -s "$THEME" ]] || die "Dashboard-Farbdatei fehlt: $THEME"
 # Die Miner-Liste muss aktive Worker nach ihrer 5-Sekunden-Hashrate sortieren.
 # Sortierung ist Bestandteil der mitgelieferten script.js; keine zweite JS-Patchroutine.
 grep -Fq 'workerHashrate(b) - workerHashrate(a)' "$SRC/static/script.js" ||
@@ -66,6 +68,9 @@ cat <<'CSS' | sudo tee -a "$DEST/static/style.css" >/dev/null
         0 8px 35px rgba(0, 0, 0, 0.10);
 }
 CSS
+# NerdQAxe++-Farbpalette nach den bisherigen Akzenten anwenden.
+printf '\n' | sudo tee -a "$DEST/static/style.css" >/dev/null
+sudo tee -a "$DEST/static/style.css" < "$THEME" >/dev/null
 python3 -m venv "$VENV"
 "$VENV/bin/python" -m pip install 'Flask==3.1.3'
 TMP="$(mktemp)"
