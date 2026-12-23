@@ -1,0 +1,29 @@
+/* NerdQAxe++ Undervolt Lab – Hintergrund- und Kachelfarben */
+:root,
+body {
+    background: #0d131e;
+}
+
+.panel {
+    background: #151e2c;
+    border-color: #2a384b;
+}
+
+/* Obere Statistikkacheln: einheitlicher Farbton, blauer Akzent bleibt erhalten. */
+.metrics .panel {
+    background: #151e2c;
+    border-color: #2a384b;
+    border-left-color: #168bfa;
+}
+
+/* Fixierte Tabellenköpfe und dezente Trennlinien passend zu den Kacheln. */
+.block-scroll thead th,
+.table-wrap.miner-table-scroll thead th {
+    background: #151e2c;
+}
+
+.blockheight,
+.block-scroll tbody tr,
+th {
+    border-bottom-color: #2a384b;
+}
