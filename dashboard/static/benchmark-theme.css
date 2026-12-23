@@ -27,3 +27,42 @@ body {
 th {
     border-bottom-color: #2a384b;
 }
+
+/* Kopfzeile im Benchmark-Stil */
+main.container {
+    padding-top: 0;
+}
+
+header.header {
+    position: relative;
+    isolation: isolate;
+    padding: 16px 0;
+    margin-bottom: 24px;
+}
+
+/* Hintergrund und Trennlinie über die gesamte Fensterbreite,
+   ohne das bestehende Inhaltsraster oder die mobile Ansicht zu ändern. */
+header.header::before,
+header.header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: inset(0 -100vmax);
+}
+
+header.header::before {
+    top: 0;
+    bottom: 0;
+    background: #101925;
+    box-shadow: 0 0 0 100vmax #101925;
+}
+
+header.header::after {
+    bottom: 0;
+    height: 1px;
+    background: #2a384b;
+    box-shadow: 0 0 0 100vmax #2a384b;
+}
