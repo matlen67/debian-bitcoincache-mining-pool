@@ -16,10 +16,12 @@ body {
     border-left-color: #168bfa;
 }
 
-/* Fixierte Tabellenköpfe und dezente Trennlinien passend zu den Kacheln. */
-.block-scroll thead th,
-.table-wrap.miner-table-scroll thead th {
-    background: #151e2c;
+/* Tabellenüberschriften im NerdQAxe++ Lab Design */
+.table-wrap.miner-table-scroll thead th,
+.table-wrap.block-scroll thead th {
+    background: #1d2b3c;
+    color: #aebdd0;
+    border-bottom: 1px solid #253344;
 }
 
 .blockheight,
